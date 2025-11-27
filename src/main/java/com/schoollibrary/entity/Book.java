@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "books")
@@ -14,10 +16,15 @@ public class Book {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Title is required")
+    @Size(max = 255, message = "Title must be less than 255 characters")
     private String title;
 
+    @NotBlank(message = "Author is required")
+    @Size(max = 255, message = "Author must be less than 255 characters")
     private String author;
 
+    @Size(max = 20, message = "ISBN must be less than 20 characters")
     private String isbn;
 
     private Integer publicationYear;
